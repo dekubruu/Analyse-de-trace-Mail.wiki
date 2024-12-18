@@ -1,0 +1,104 @@
+## Je commence par capturer les échanges entre le `switch `et le `serveur mail`.
+
+### Exécution de la commande **`telnet mail.woodytoys.lab 25`** : 
+
+![image](https://github.com/user-attachments/assets/69ccbb7c-9c5f-40b8-9492-f6b2c27893b8)
+![image](https://github.com/user-attachments/assets/31aa7e21-55c2-40c7-8a19-b06adeaa3251)
+
+
+### Exécution de la commande **`telnet mail.woodytoys.lab 143`** : 
+
+![image](https://github.com/user-attachments/assets/912e272a-35c3-440c-b378-3c20e87e5922)
+![image](https://github.com/user-attachments/assets/ababe386-17d5-4def-a8b6-b745be8fee2d)
+
+***
+
+Trace 1 (SMTP) : Cette trace montre l'envoi d'un e-mail en utilisant le protocole SMTP.
+Analyse de l'échange SMTP :
+
+Connexion TCP : Un échange de type 3-way handshake entre le client (192.168.0.11) et le serveur (192.168.0.5).
+HELO : Le client se présente au serveur.
+MAIL FROM : L'expéditeur est spécifié.
+RCPT TO : Le destinataire est défini.
+DATA : L'envoi du corps du message a lieu.
+QUIT : La session SMTP est terminée.
+
+
+![image](https://github.com/user-attachments/assets/f81a0766-b8ec-46e7-9b1a-12ee0c1c8b0e)
+
+***
+
+Trace 2 (IMAP) : Cette trace montre la récupération d'e-mails à l'aide du protocole IMAP.
+Analyse de l'échange IMAP :
+
+Connexion TCP : Établissement de la connexion entre le client et le serveur.
+LOGIN : L'utilisateur s'authentifie.
+SELECT INBOX : Sélection de la boîte de réception pour y accéder.
+FETCH : Récupération des e-mails depuis le serveur.
+LOGOUT : Fin de la session IMAP.
+
+![image](https://github.com/user-attachments/assets/0b8b46f2-4129-47c0-a153-8155299ec70b)
+
+***
+
+Client (192.168.0.11) : Il s'agit de la machine qui initie la connexion, que ce soit pour l'envoi ou la lecture d'un e-mail.
+Serveur (192.168.0.5) : C'est la machine qui reçoit les requêtes SMTP ou IMAP et qui gère la transmission des mails ou leur récupération depuis la boîte aux lettres.
+
+
+Pour SMTP :
+
+En-tête TCP :
+Ports : 43412 → 25 pour SMTP.
+Flags : SYN, ACK, FIN sont utilisés pour la gestion de la connexion.
+
+En-tête SMTP :
+Commandes : HELO, MAIL FROM, RCPT TO, DATA, QUIT.
+Exemple :
+
+MAIL FROM : toto spécifie l'expéditeur.
+RCPT TO : tutu définit le destinataire.
+Pour IMAP :
+
+En-tête TCP :
+Ports : 54882 → 143 pour IMAP.
+
+En-tête IMAP :
+Commandes : LOGIN, SELECT INBOX, FETCH, LOGOUT.
+
+SMTP :
+
+Protocole de transport : TCP.
+Port : 25.
+Justification : Le port 25 est le port par défaut utilisé pour la transmission des emails via SMTP.
+IMAP :
+
+Protocole de transport : TCP.
+Port : 143.
+Justification : Le port 143 est destiné à IMAP, facilitant la consultation des mails sur le serveur.
+
+Envoi de mail (SMTP) :
+L'échange complet entre le client et le serveur pour l'envoi d'un mail est observé. Les commandes MAIL FROM, RCPT TO, et DATA détaillent la composition et la transmission du message.
+Détails clés :
+
+Adresse source : toto@woodtoys.lab
+Adresse destinataire : tutu
+Contenu : Le corps du mail est clairement inclus dans la commande DATA, indiquant le message envoyé.
+
+![image](https://github.com/user-attachments/assets/3c356dec-ce5e-4ca8-bdf1-2d78579d1277)
+
+Lecture du mail (IMAP) :
+La trace met en évidence l'accès à la boîte de réception, l'extraction des messages via la commande FETCH, et la déconnexion confirmée avec LOGOUT.
+Détails importants :
+
+Les commandes SELECT INBOX et FETCH permettent de lire les messages.
+Le contenu récupéré comprend les en-têtes et le texte du mail.
+
+![image](https://github.com/user-attachments/assets/979c585e-c0ff-4735-bde3-e86d2ec3dd4d)
+
+
+Échange SMTP :
+Port : 25 (TCP)
+Processus : Connexion → HELO → MAIL FROM → RCPT TO → DATA → QUIT
+Échange IMAP :
+Port : 143 (TCP)
+Processus : Connexion → LOGIN → SELECT INBOX → FETCH → LOGOUT
