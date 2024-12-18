@@ -1,4 +1,4 @@
-# Analyse des traces Wiresshark
+# Analyse des traces Wireshark
 
 **Je commence par capturer les échanges entre le `switch `et le `serveur mail`.**
 
